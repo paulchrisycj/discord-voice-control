@@ -1,48 +1,34 @@
-# Phase 5: UI Automation Fallback
+# Phase 5: UI Automation Fallback — SKIPPED (not built for MVP)
 
-## Goal
-Implement the fallback control path for mute and deafen using macOS UI automation, only for the same two MVP actions.
+> **Changed in Phase 1 (2026-06-08).** This phase is **not implemented for the MVP.** The Phase 1
+> spike found Discord's mute/deafen controls expose **no accessible Accessibility metadata** (opaque
+> Electron web area), so a UI-automation fallback would require fragile screen coordinates that
+> break on any Discord UI change. Since the shortcut control path (Phase 4) already covers both
+> mute and deafen, no fallback is built. See `vibe/phases/phase-01-results/decision-record.md`.
 
-## Scope
-This phase adds resilience when the shortcut path is unavailable or insufficient. It must not expand the product into general Discord automation.
+## Status
+**Skipped.** The MVP ships with a single control path (shortcut dispatch) and no automated
+fallback. The phase number is retained so later phases and the README index keep stable references.
 
-## Work Items
-- Implement a `UiAutomationController` behind the shared Discord control interface.
-- Add permission probes for Accessibility and any other required macOS automation permissions.
-- Use stable UI selectors or Accessibility metadata where possible.
-- Avoid coordinate-based clicking unless Phase 1 explicitly accepted it as a temporary local-only compromise.
-- Read pre-action state when possible.
-- Perform one fallback attempt at most.
-- Read post-action state when possible.
-- Normalize UI automation failures into stable reason codes.
-- Add fallback routing rules in the application layer:
-  - shortcut unavailable may route to fallback
-  - shortcut failed may route to fallback only when Phase 1 approved it
-  - shortcut unknown may route to fallback only when it cannot double-toggle accidentally
-- Ensure fallback behavior does not create an uncontrolled second toggle.
+## Why it was dropped
+- `spike/02-ui-automation.sh inspect` returned no mute/deafen/voice labels in Discord's window.
+- Coordinate-based clicking conflicts with the product's reliability and maintainability goals.
+- Best-effort messaging (Phase 4) plus a clear status command (Phase 3) cover the MVP without it.
 
-## Fallback Safety Rules
-- Never run fallback if it might invert a state that the primary path already changed.
-- Never report success from UI automation unless state evidence supports it.
-- If Discord UI changes and selectors fail, return a clear failed result.
-- Missing Accessibility permission must be user-actionable.
-- Fallback should not inspect or expose message, server, or channel content.
+## MVP consequence
+If the shortcut path regresses (e.g. the user changes Discord keybinds), there is **no automated
+fallback**. The status command (Phase 3) is responsible for helping the user diagnose this.
 
-## Acceptance Criteria
-- The fallback adapter can represent unavailable, failed, unknown, and success outcomes.
-- Missing Accessibility permission is detected and reported clearly.
-- Fallback is attempted no more than once per user invocation.
-- Fallback does not run after an ambiguous shortcut attempt unless it is safe.
-- UI selector failures do not leak raw automation errors to the user.
-- Mocked tests cover all fallback routing decisions.
-- Manual validation confirms whether the fallback disrupts focus and whether that disruption is acceptable.
+## Deferred upgrade paths (post-MVP)
+Two proven-or-plausible mechanisms are documented here as the backlog for raising the product's
+capability later, if the best-effort posture proves insufficient:
 
-## Deliverables
-- UI automation adapter.
-- Permission probes and setup messaging.
-- Fallback routing implementation.
-- Tests for fallback selection and failure normalization.
-- Updated manual validation checklist.
+1. **RPC confirmation (proven).** Discord local RPC `GET_VOICE_SETTINGS` was proven in Phase 1 to
+   read real `mute`/`deaf` state for the owner's account (one-time authorize + token storage).
+   This is the recommended path to restore **verified** success semantics. Spike retained at
+   `spike/03-rpc-read.mjs`.
+2. **UI automation (not recommended).** Only viable via fragile coordinates given the lack of
+   accessible labels; revisit only if Discord later exposes stable Accessibility metadata.
 
 ## Phase Gate
-Proceed when fallback either works safely enough for MVP or is intentionally disabled with clear status messaging.
+N/A — skipped. Proceed directly from Phase 4 to Phase 6.

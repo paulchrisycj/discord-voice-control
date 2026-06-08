@@ -1,5 +1,10 @@
 # Phase 8: Manual Validation And Release Readiness
 
+> **Changed in Phase 1 (2026-06-08).** Shortcut-only, best-effort. The release gate validates
+> reliable **control** plus honest **"sent" messaging**, not confirmed voice state (there is no
+> confirmation source). Fallback-path scenarios are removed. See
+> `vibe/phases/phase-01-results/decision-record.md`.
+
 ## Goal
 Validate the MVP against real Discord on macOS and prepare a release-ready local extension.
 
@@ -27,12 +32,11 @@ This phase confirms behavior that automated tests cannot prove: Discord client b
 - Run each toggle while Discord is closed.
 - Run each toggle with required macOS permission missing.
 - Run each toggle with shortcut configuration missing or incorrect.
-- Run fallback path after primary path is unavailable.
-- Confirm no command implies success when state confirmation fails.
+- Confirm no command implies a confirmed voice state; success wording stays best-effort ("sent").
 
 ### Regression Scenarios
-- Toggle mute twice and verify state returns to the original value.
-- Toggle deafen twice and verify state returns to the original value.
+- Toggle mute twice and verify (by eye in Discord) state returns to the original value.
+- Toggle deafen twice and verify (by eye in Discord) state returns to the original value.
 - Trigger commands rapidly and verify no uncontrolled repeated toggles.
 - Switch focus between apps and verify the extension does not leave the user in an unexpected app unless documented.
 - Revoke and restore Accessibility permission.
@@ -53,10 +57,10 @@ This phase confirms behavior that automated tests cannot prove: Discord client b
 
 ## Acceptance Criteria
 - All core scenarios pass or have documented requirement-approved limitations.
-- Manual validation confirms actual Discord state changes for mute and deafen.
-- User-facing messages match observed outcomes.
-- The extension handles invalid situations without implying success.
-- Known limitations are documented in user terms.
+- Manual validation confirms (by eye) that mute and deafen toggle reliably from outside Discord.
+- User-facing messages match observed outcomes and stay best-effort ("sent", never "muted").
+- The extension handles invalid situations without implying a confirmed voice state.
+- Known limitations — including "no state confirmation" — are documented in user terms.
 - The final go/no-go decision is recorded.
 
 ## Deliverables
@@ -67,4 +71,4 @@ This phase confirms behavior that automated tests cannot prove: Discord client b
 - Follow-up backlog for post-MVP improvements.
 
 ## Phase Gate
-The MVP is complete only when real-world validation shows that users can toggle mute and deafen from outside Discord with clear, trustworthy outcomes.
+The MVP is complete only when real-world validation shows that users can toggle mute and deafen from outside Discord with clear, trustworthy, best-effort outcomes (control is reliable and messaging never claims an unverified state).

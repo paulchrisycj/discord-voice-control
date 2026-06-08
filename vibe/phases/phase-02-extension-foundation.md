@@ -1,5 +1,11 @@
 # Phase 2: Extension Foundation
 
+> **Changed in Phase 1 (2026-06-08).** The MVP is **shortcut-only, best-effort** (no state
+> confirmation, no UI automation fallback). The `ControlMechanism` and `OutcomeStatus` enums below
+> are kept as a superset so the model can grow, but the only **active** mechanism is `shortcut`.
+> RPC confirmation was proven to work and is the documented upgrade path; see
+> `vibe/phases/phase-01-results/decision-record.md`.
+
 ## Goal
 Create the Raycast extension foundation, command surface, strict TypeScript setup, and internal result model without implementing real automation yet.
 
@@ -30,7 +36,7 @@ This phase establishes structure and contracts. It should not try to solve Disco
 
 ## Suggested Domain Types
 - `VoiceAction`: `toggleMute` or `toggleDeafen`
-- `ControlMechanism`: `shortcut`, `uiAutomation`, `discordRpc`, `none`
+- `ControlMechanism`: `shortcut`, `uiAutomation`, `discordRpc`, `none` (MVP uses `shortcut` only; others reserved for later)
 - `AvailabilityStatus`: `available`, `unavailable`, `degraded`, `unknown`
 - `OutcomeStatus`: `success`, `unavailable`, `failed`, `unknown`
 - `ReasonCode`: stable machine-readable string for every expected outcome

@@ -48,9 +48,15 @@ Useful Discord sources:
 - https://docs.discord.com/developers/topics/oauth2
 
 ## Planning Position
-The most important project risk is not Raycast scaffolding. It is whether the extension can reliably cause and confirm the user's actual Discord mute/deafen state without misleading the user.
+The most important project risk was never Raycast scaffolding — it was whether the extension can
+reliably cause (and ideally confirm) the user's actual Discord mute/deafen state without misleading
+the user. Feasibility ran first (Phase 1) for exactly this reason.
 
-The implementation should therefore start with feasibility and only then move into extension scaffolding. If Phase 1 cannot prove at least one reliable control path and one acceptable confirmation strategy, the MVP should be revised before full implementation.
+**Resolved:** Phase 1 proved a reliable control path (shortcut dispatch). An acceptable confirmation
+strategy was proven viable (RPC read) but **intentionally dropped** in favor of a zero-setup product;
+the MVP therefore ships **best-effort**, where the trust safeguard shifts from state confirmation to
+strict messaging discipline (report what was *sent*, never claim an unverified state). If the
+best-effort posture proves insufficient, the documented upgrade is to re-add RPC confirmation.
 
 ## Phase Index
 
@@ -59,14 +65,22 @@ The implementation should therefore start with feasibility and only then move in
 | 1 | `phase-01-feasibility-and-technical-decisions.md` | Prove or reject viable control and confirmation mechanisms |
 | 2 | `phase-02-extension-foundation.md` | Create Raycast extension skeleton, commands, types, and module boundaries |
 | 3 | `phase-03-status-and-capability-detection.md` | Build status checks and availability model |
-| 4 | `phase-04-shortcut-control-path.md` | Implement the primary shortcut-based control path |
-| 5 | `phase-05-ui-automation-fallback.md` | Implement the Accessibility/UI automation fallback path |
-| 6 | `phase-06-confirmation-and-user-feedback.md` | Finalize confirmation rules and user-facing messages |
+| 4 | `phase-04-shortcut-control-path.md` | Implement the shortcut-based control path (sole MVP mechanism) |
+| 5 | `phase-05-ui-automation-fallback.md` | **SKIPPED** — UI fallback not built for MVP (no accessible labels) |
+| 6 | `phase-06-confirmation-and-user-feedback.md` | Best-effort user-facing messaging (no confirmation source) |
 | 7 | `phase-07-testing-and-diagnostics.md` | Add automated coverage and local diagnostics |
 | 8 | `phase-08-manual-validation-and-release-readiness.md` | Complete real Discord validation and release readiness |
 
+## Phase 1 Outcome (decided 2026-06-08)
+Phase 1 is complete. **Decision: shortcut-only control, best-effort trust posture.** The shortcut
+dispatch path was proven to toggle mute/deafen from outside Discord. No state-confirmation source
+is implemented (Discord RPC read was proven viable but intentionally dropped to keep the product
+zero-setup; it is the documented upgrade path to restore verified success). The UI-automation
+fallback (Phase 5) is **skipped** because Discord exposes no accessible mute/deafen labels. See
+`vibe/phases/phase-01-results/` for the decision record, feasibility matrix, and test notes.
+
 ## Recommended Execution Order
-Run the phases sequentially. Do not start Phase 4 or Phase 5 before Phase 1 decides which mechanisms are allowed for MVP use.
+Run the phases sequentially. Phase 5 is skipped; proceed Phase 4 → Phase 6.
 
 If a phase produces a blocking finding, update the requirements before continuing. The product rules are intentionally strict: the extension must not imply that mute or deafen changed unless the implementation has enough evidence to support that claim.
 
@@ -75,6 +89,8 @@ If a phase produces a blocking finding, update the requirements before continuin
 - The command surface remains exactly three commands for MVP: Toggle Mute, Toggle Deafen, Check Voice Control Status.
 - Every expected operational outcome maps to a typed result, stable reason code, and user-facing message.
 - Automation details remain behind infrastructure adapters.
-- A failed, unavailable, or unconfirmed action never uses success wording.
+- Success wording is **best-effort** ("sent"); no outcome ever claims a confirmed voice state
+  ("muted"/"deafened"), since the MVP has no confirmation source.
+- A failed or unavailable action never uses success wording.
 - Automated tests cover domain decisions and result mapping.
 - Manual real-world testing against Discord on macOS is treated as a release gate.
