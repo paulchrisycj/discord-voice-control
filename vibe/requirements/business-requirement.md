@@ -43,6 +43,15 @@ The MVP creates value by:
 - The product must communicate status clearly in both valid and invalid usage situations.
 
 ## Business Rules
+
+> **Amendment 2026-06-08 (Phase 1, final).** Rule 3 is relaxed to **best-effort** for the MVP. A
+> control path (shortcut dispatch) is proven. A verified confirmation source (Discord RPC read)
+> was also proven to work, but was **intentionally dropped** to keep the product zero-setup (no
+> Discord app, no OAuth). With no confirmation, the product reports that a toggle was **sent** and
+> must never assert a specific resulting state it cannot verify. Restoring verified success means
+> re-adding the (already-proven) RPC confirmation. See
+> `vibe/phases/phase-01-results/decision-record.md`.
+
 1. The MVP supports only two primary actions: toggle mute and toggle deafen.
 2. The product serves users who are in an active Discord voice context; if no valid voice context exists, actions may remain visible but must be clearly identified as unavailable.
 3. An action is considered successful only when the user’s actual Discord voice state changes as intended.

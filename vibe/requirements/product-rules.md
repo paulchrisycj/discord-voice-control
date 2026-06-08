@@ -84,6 +84,15 @@ The product is a local-only Raycast extension for macOS that helps users control
 - If capability cannot be determined confidently, return a clear degraded-state response rather than assuming success.
 
 ### Success Semantics
+
+> **Amendment 2026-06-08 (Phase 1, final).** Success semantics are relaxed to **best-effort** for
+> the MVP. Control = shortcut dispatch; **no confirmation source is implemented** (RPC read was
+> proven to work but intentionally dropped to keep the product zero-setup). A command is
+> "successful" when shortcut dispatch completes without error, and the user-facing message
+> describes the **action sent** ("Toggle mute sent"), never an asserted resulting state ("You are
+> now muted"). The verified-state rules below describe the target for when RPC confirmation is
+> re-added. See `vibe/phases/phase-01-results/decision-record.md`.
+
 - A command is successful only when the extension has enough evidence that Discord voice state changed as intended.
 - Shortcut dispatch alone is not sufficient evidence of success if the implementation has reason to doubt whether Discord received or applied the action.
 - If confirmation is indirect, the outcome must be framed as best-effort only when the product rules explicitly allow that wording.
