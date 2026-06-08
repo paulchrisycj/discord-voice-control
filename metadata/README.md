@@ -12,13 +12,20 @@ folder should contain only `.png` files when you publish).
 
 ## How to capture (the easy way)
 
-Raycast has a built-in screenshot tool that produces correctly-sized Store screenshots:
+Use the community **Capture Raycast Metadata** extension, which produces correctly-sized
+(2000×1250) Store screenshots:
 
-1. Run `npm run dev` so the extension is loaded in development mode.
-2. Open the command you want to show (e.g. **Check Voice Control Status**).
-3. Open Raycast's action menu (⌘K) → **Take Screenshot for Store** (or use the
-   "Window Capture" / screenshot action). It saves a 2000×1250 PNG.
-4. Move/rename the files into this folder as `discord-voice-control-1.png`, etc.
+- Install it: https://www.raycast.com/koinzhang/capture-raycast-metadata
+
+Then:
+
+1. Run `npm run dev` so this extension is loaded in development mode.
+2. Open the command/screen you want to show (e.g. **Check Voice Control Status**).
+3. Trigger **Capture Raycast Metadata** to grab the current Raycast window as a 2000×1250 PNG.
+4. Move/rename the output into this folder as `discord-voice-control-1.png`, `-2.png`, etc.
+
+> Note: Raycast does not ship a built-in "Take Screenshot for Store" action — the capture
+> extension above is the standard way to produce Store-sized screenshots.
 
 ## Suggested shots
 

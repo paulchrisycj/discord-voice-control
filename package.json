@@ -4,7 +4,7 @@
   "title": "Discord Voice Control",
   "description": "Toggle Discord mute and deafen from Raycast without leaving your current app. Local-only, best-effort.",
   "icon": "command-icon.png",
-  "author": "paulchrisycj",
+  "author": "paulchris_yeow",
   "categories": ["Communication", "Productivity"],
   "license": "MIT",
   "platforms": ["macOS"],
